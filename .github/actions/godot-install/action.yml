@@ -58,7 +58,13 @@ runs:
         GODOT_PACKAGE=$GODOT_BIN.zip
         # curl instead of wget, because the Git Bash of the Windows runners has no wget
         curl --fail --silent --show-error --location --output ${{ inputs.godot-cache-path }}/$GODOT_PACKAGE $DOWNLOAD_URL/$GODOT_PACKAGE
-        unzip ${{ inputs.godot-cache-path }}/$GODOT_PACKAGE -d ${{ inputs.godot-cache-path }}
+        if ${{ runner.OS == 'Windows' }}; then
+          # Git for Windows no longer ships unzip, the Windows system tar reads .zip archives,
+          # called by its full path as the GNU tar of Git Bash comes first on the PATH and can't read .zip
+          "$(cygpath -S)/tar.exe" -xf "$(cygpath -w ${{ inputs.godot-cache-path }}/$GODOT_PACKAGE)" -C "$(cygpath -w ${{ inputs.godot-cache-path }})"
+        else
+          unzip ${{ inputs.godot-cache-path }}/$GODOT_PACKAGE -d ${{ inputs.godot-cache-path }}
+        fi
         rm -rf ${{ inputs.godot-cache-path }}/$GODOT_PACKAGE
 
         if ${{runner.OS == 'Linux'}}; then
