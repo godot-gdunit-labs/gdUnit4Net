@@ -20,7 +20,7 @@
 
   <!-- Test Packages (also referenced by the Godot test project, which cannot use Central Package Management) -->
   <PropertyGroup>
-    <MicrosoftNETTestSdkVersion>18.12.0</MicrosoftNETTestSdkVersion>
+    <MicrosoftNETTestSdkVersion>18.13.0</MicrosoftNETTestSdkVersion>
     <MSTestTestFrameworkVersion>4.5.3</MSTestTestFrameworkVersion>
     <MoqVersion>4.21.0</MoqVersion>
   </PropertyGroup>
